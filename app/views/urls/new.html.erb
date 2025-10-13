@@ -1,0 +1,16 @@
+<h1>Shorten a New URL</h1>
+
+<%= form_with model: @url do |form| %>
+	<div>
+		<%= form.label :original_url %> <br>
+		<%= form.text_field :original_url %>
+	</div>
+	<div>
+		<%= form.label :expiration_date %> <br>
+		<%= form.datetime_field :expiration_date %>
+	</div>
+	<div>
+		<%= form.submit "Create" %>
+	</div>
+<% end%>
+	

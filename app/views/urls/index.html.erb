@@ -1,0 +1,23 @@
+<h1>ALL Shortened URLs</h1>
+
+<%= link_to "New URL", new_url_apth, class: 'btn btn-primary' %>
+<table>
+	<tr>
+		<th>Original URL</th>
+		<th>Shrot URL</th>
+		<th>Expires</th>
+		<th>Actions</th>
+
+	</tr>
+
+	<% @urls.each do |url| %>
+	 	<tr>
+	 		<td><%= url.original_url %></td>
+	 		<td><%= link_to short_url(url.short_code), short_url(url.short_code) %></td>
+	 		<td><%= url.expiration_date || "Never" %></td>
+	 		<td>
+	 			<%= link_to "Delete", url, method: :delete, data: {confirm: "Are you sure?"} %>
+	 		</td>
+	 	</tr>
+	<%end%>
+</table>
